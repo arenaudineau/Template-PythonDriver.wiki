@@ -27,4 +27,4 @@ error occurs with wgfmu.dll
 `wgfmu.dll` failed to load, it must be in `C:\B1530A_InstLib\`. Alternatively, modify its path in `{template}/extlibs/B1530Driver/B1530driver.py` with the variable `wgfmu_link`. If it still fails to load, then ¯\\\_(ツ)\_/¯
 
 ## Usage
-Please refer to the (B1530Lib wiki)[B1530Lib] or (Microcontroller-Driver)[Microcontroller Driver wiki].
+Please refer to the [B1530Lib wiki](B1530Lib) or (Microcontroller-Driver)[Microcontroller Driver wiki].
