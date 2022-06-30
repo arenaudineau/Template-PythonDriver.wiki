@@ -52,6 +52,7 @@ The Python script ̀gen_enums.py` in `utils` serves this purpose:
 python utils/gen_enums.py {path_to_stm32cube_project} {template}
 ```
 It will generate the Python match of C enums/flags into `{template}/mcd.py`, between the comments `# C enums and flags` and `# END C enums and flags`.
+You can also set the paths in your cloned script in order not to have to specify them every time.
 
 The main one is the commands (`CMD`) enum which are the instructions programmed on the microcontroller itself:
 ```python
