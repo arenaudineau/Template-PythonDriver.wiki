@@ -47,12 +47,12 @@ This error will not happen right after the initialization but can appear when us
 This driver is designed to be a generic interface between the microcontroller that will control the chip to test, and Python. Therefore each of its components are made to be extended very easily.   
 
 Every Python enumerations (in `{template}/mcd.py`) used in the driver must exactly match the ones on the µc.  
-The Python script ̀gen_enums.py` in `utils` serves this purpose:
+The Python script ̀`gen_enums.py` in `utils` serves this purpose:
 ```bash
 python utils/gen_enums.py {path_to_stm32cube_project} {template}
 ```
 It will generate the Python match of C enums/flags into `{template}/mcd.py`, between the comments `# C enums and flags` and `# END C enums and flags`.
-You can also set the paths in your cloned script in order not to have to specify them every time.
+One can also write the paths directly in the script to avoid having to specify them every time.
 
 The main one is the commands (`CMD`) enum which are the instructions programmed on the microcontroller itself:
 ```python
@@ -78,7 +78,7 @@ class CMD(IntEnum):
 For any item of this enumeration, `MCDriver` will generate a function of the exact same name, in lower case (e.g. `MCDriver.set_adr_c` for `CMD.SET_ADR_C`) taking any argument(s) (no verification is done, it is up to the user to respect the commands reference) and may return a value.
 
 The parameters can either be integers - that will be converted into little-endian bytes (Least Significant Bit at the beginning) using the function `mcd.as_bytes({int_param})` - or directly raw [bytes](https://docs.python.org/3/library/stdtypes.html#bytes).  
-The return value (if there is one) is a (an array of) byte(s), the endianness is µc-implementation-defined (refer to the reference again) but may be converted to integer afterward when they are little-endian bytes with `mcd.as_int({little_endian_bytes})`.
+The return value (if there is one) is a (an array of) byte(s), the endianness is µc-implementation-defined (refer to the reference again) but may be converted to integer afterward if they are little-endian bytes with `mcd.as_int({little_endian_bytes})`.
 
 Whether the command will return a value or not depend on the nature of it:
 <p align="center">
@@ -106,7 +106,7 @@ If a command is defined as a `procedure`, calling it will block until Python rec
 
 `ACK`s are messages sent from the microcontroller to Python to *acknowledge* the complete execution of the procedure, in order not to call another one before the µc can handle it.
 
-By default, ACK is not asked for any command. To change this setting, you must use the command `ACK_MODE`:
+By default, ACK is not asked for any command. To change this setting, one must use the command `ACK_MODE`:
 ```python
 m.ack_mode(mcd.ACK.SET_SR | mcd.ACK.FILL_SRs) # Will now ask ACKs for the cmds SET_SR and FILL_SRs
 m.ack_mode(mcd.ACK_ALL) # Will now ask ACKs for every cmds
