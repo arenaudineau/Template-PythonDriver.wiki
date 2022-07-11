@@ -1,1 +1,1 @@
-Please refer to the [B1530Lib wiki](https://github.com/arenaudineau/B1530Lib/wiki) and [Microcontroller Driver wiki](../Microcontroller-Driver).
+Please refer to the [B1530Lib wiki](https://github.com/arenaudineau/B1530Lib/wiki) and [Microcontroller Driver wiki](Microcontroller-Driver).
